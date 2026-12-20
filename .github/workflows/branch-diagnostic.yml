@@ -10,6 +10,8 @@ jobs:
   branch-diagnostic:
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git object format for repository checkout
+        run: git config --global init.defaultObjectFormat sha256
       - name: Check out test branch
         uses: actions/checkout@v4
         with:
