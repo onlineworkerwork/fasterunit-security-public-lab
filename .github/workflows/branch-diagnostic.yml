@@ -1,0 +1,28 @@
+name: Branch diagnostic
+on:
+  push:
+    branches:
+      - 'quarantine/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch-diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assert isolated branch
+        shell: bash
+        run: |
+          test "$GITHUB_REF_NAME" != "main"
+          case "$GITHUB_REF_NAME" in quarantine/*) ;; *) echo "Unexpected branch"; exit 1;; esac
+          echo "Repository=$GITHUB_REPOSITORY"
+          echo "Branch=$GITHUB_REF_NAME"
+          echo "Commit=$GITHUB_SHA"
+      - name: Run branch guard unit tests
+        run: python -m unittest discover -s tests/security -v
