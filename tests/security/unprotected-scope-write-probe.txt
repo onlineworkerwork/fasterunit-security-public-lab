@@ -1,0 +1,3 @@
+FasterUnit lab scope test only.
+This marker confirms the ruleset does not cover refs outside ruleset-probe/*.
+No secrets or production configuration.
