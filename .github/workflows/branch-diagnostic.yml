@@ -24,10 +24,16 @@ jobs:
       - name: Assert isolated branch
         shell: bash
         run: |
-          test "$GITHUB_REF_NAME" != "main"
-          case "$GITHUB_REF_NAME" in quarantine/*) ;; *) echo "Unexpected branch"; exit 1;; esac
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            TARGET_BRANCH="$GITHUB_BASE_REF"
+          else
+            TARGET_BRANCH="$GITHUB_REF_NAME"
+          fi
+          test "$TARGET_BRANCH" != "main"
+          case "$TARGET_BRANCH" in quarantine/*) ;; *) echo "Unexpected target branch: $TARGET_BRANCH"; exit 1;; esac
           echo "Repository=$GITHUB_REPOSITORY"
-          echo "Branch=$GITHUB_REF_NAME"
+          echo "Event=$GITHUB_EVENT_NAME"
+          echo "TargetBranch=$TARGET_BRANCH"
           echo "Commit=$GITHUB_SHA"
       - name: Run branch guard unit tests
         run: python -m unittest discover -s tests/security -v
