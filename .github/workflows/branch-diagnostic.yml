@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - 'quarantine/**'
+  pull_request:
+    branches:
+      - 'quarantine/**'
   workflow_dispatch:
 permissions:
   contents: read
