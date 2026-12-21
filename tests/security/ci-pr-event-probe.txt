@@ -1,0 +1,2 @@
+Test-only marker for validating pull_request workflow execution.
+No secrets. No production behavior.
