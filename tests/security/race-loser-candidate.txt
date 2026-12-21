@@ -1,0 +1,2 @@
+FasterUnit race probe candidate B
+Same-parent CAS test only; no production code or secrets.
