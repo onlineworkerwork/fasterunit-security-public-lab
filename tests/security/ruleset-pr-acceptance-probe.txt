@@ -1,0 +1,4 @@
+FasterUnit public lab — Ruleset PR acceptance probe
+
+Test-only marker. No secrets or production configuration.
+Purpose: verify that a change can be proposed to the guarded target branch through a pull request.
