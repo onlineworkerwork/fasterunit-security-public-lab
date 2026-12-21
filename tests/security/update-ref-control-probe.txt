@@ -1,0 +1,1 @@
+Control probe: direct Git ref update on out-of-scope branch.
